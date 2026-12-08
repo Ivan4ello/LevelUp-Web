@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>LevelUp </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>LevelUp</h1>
+
+    <section>
+        <p>Level <span id="level">-</span> · <span id = "rang">-</span></p>
+        <div class="balken"><div id="fuellung"></div></div>
+        <p id="fortschritt-text"></p>
+    </section>
+    <section>
+        <h2>Challenge des Tages</h2>
+        <p id="challenge-text">Lade Challenge...</p>
+        <p><strong id="challenge-xp"></strong></p>
+        <button id="btn-challenge" type="button">Geschafft!</button>
+    </section>
+    <section>
+        <h2>Aktivität eintragen</h2>
+        <input id="hobby"placeholder="Hobby">
+        <input id="minuten" type="number" placeholder="Minuten">
+        <button id="speichern">Eintragen</button>
+        <p id="fehler"></p>
+    </section>
+
+    <section>
+        <h2>Logbuch</h2>
+        <ul id="logbuch"></ul>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
