@@ -58,6 +58,7 @@ async function eintragen() {
     document.getElementById("hobby").focus();
     await ladeStatus();
     await ladeLogbuch();
+    await ladeStatistik();
 }
 
 document.getElementById("speichern").addEventListener("click", eintragen);
@@ -66,6 +67,7 @@ async function loeschen(index) {
     await fetch("/api/aktivitaeten/" + index, {method: "DELETE"});
     await ladeStatus();
     await ladeLogbuch();
+    await ladeStatistik();
 }
 
 for (const id of ["hobby", "minuten"]) {
@@ -110,3 +112,15 @@ async function challengeGeschafft() {
 
 document.getElementById("btn-challenge").addEventListener("click", challengeGeschafft);
 ladeChallenge();
+
+async function ladeStatistik() {
+    const antwort = await fetch("/api/statistik");
+    const daten = await antwort.json();
+
+    document.getElementById("stat-minuten").textContent = daten.gesamtMinuten;
+    document.getElementById("stat-top").textContent = daten.topMinuten > 0
+        ? `${daten.topHobby} (${daten.topMinuten} Min.)`
+        : "Noch keine Daten";
+}
+
+ladeStatistik();

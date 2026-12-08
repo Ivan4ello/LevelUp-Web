@@ -77,6 +77,23 @@ app.MapPost("/api/challenge/geschafft", () =>
     return Results.Ok(new { text = heute.Text, bonusXp = heute.BonusXp });
 });
 
+app.MapGet("/api/statistik", () =>
+{
+    var nurHobbys = Speicher.Aktivitaeten.Where(a => a.Minuten > 0).ToList();
+    int gesamtMinuten = nurHobbys.Sum(a => a.Minuten);
+
+    var topGruppe = nurHobbys 
+        .GroupBy(a => a.Hobby.Trim(), StringComparer.OrdinalIgnoreCase)
+        .Select(g => new {Hobby = g.First().Hobby.Trim(), Minuten = g.Sum(x => x.Minuten) })
+        .OrderByDescending(x => x.Minuten)
+        .FirstOrDefault();
+    return Results.Ok(new
+    {
+        gesamtMinuten,
+        topHobby = topGruppe?.Hobby ?? "Noch keine Daten",
+        topMinuten = topGruppe?.Minuten ?? 0
+    });
+});
 
 app.Run();
 
